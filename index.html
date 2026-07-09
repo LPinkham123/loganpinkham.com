@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logan Pinkham</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f7f7f2;
+      color: #2e332f;
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 82px);
+      padding: 64px 40px;
+      gap: 50px;
+    }
+
+    .hero-img {
+      width: 50%;
+      max-width: 500px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 500px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.5rem;
+      margin: 0;
+    }
+
+    .hero-text p {
+      font-size: 1.3rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .section {
+      padding: 76px 40px;
+    }
+
+    .section:nth-of-type(even) {
+      background-color: #ffffff;
+    }
+
+    .section-inner {
+      width: min(1080px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      margin: 0 0 16px;
+      font-size: 2.1rem;
+      color: #243026;
+    }
+
+    .section-intro {
+      max-width: 720px;
+      margin: 0 0 28px;
+      color: #566159;
+      font-size: 1.08rem;
+      line-height: 1.7;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .about-copy p {
+      margin: 0 0 18px;
+      color: #3f4842;
+      font-size: 1.06rem;
+      line-height: 1.75;
+    }
+
+    .quick-list {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .quick-list li,
+    .project-card,
+    .contact-card {
+      border: 1px solid #e0e0d6;
+      border-radius: 8px;
+      background-color: #ffffff;
+      box-shadow: 0 8px 24px rgba(40, 52, 42, 0.06);
+    }
+
+    .quick-list li {
+      padding: 18px;
+      color: #3f4842;
+    }
+
+    .quick-list strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #243026;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      overflow: hidden;
+    }
+
+    .project-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .project-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 22px;
+    }
+
+    .project-content h3 {
+      margin: 0 0 10px;
+      color: #243026;
+      font-size: 1.25rem;
+    }
+
+    .project-content p {
+      margin: 0 0 18px;
+      color: #566159;
+      line-height: 1.6;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tag-list li {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background-color: #eef1e9;
+      color: #465348;
+      font-size: 0.84rem;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .contact-card {
+      padding: 28px;
+    }
+
+    .contact-card h3 {
+      margin: 0 0 12px;
+      color: #243026;
+      font-size: 1.35rem;
+    }
+
+    .contact-card p {
+      margin: 0 0 22px;
+      color: #566159;
+      line-height: 1.6;
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .contact-links a,
+    .button-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .button-link {
+      width: fit-content;
+      background-color: #4a6f4f;
+      color: #ffffff;
+    }
+
+    .button-link:hover {
+      background-color: #36543a;
+    }
+
+    .contact-links a {
+      border: 1px solid #d6d9cf;
+      color: #2f4533;
+      background-color: #ffffff;
+    }
+
+    .contact-links a:hover {
+      border-color: #4a6f4f;
+      background-color: #eef1e9;
+    }
+
+    footer {
+      padding: 28px 40px;
+      border-top: 1px solid #e0e0d6;
+      background-color: #ffffff;
+      color: #667069;
+      text-align: center;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background-color: #ffffff;
+      border-bottom: 2px solid #e0e0d6;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-size: 1.1rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #4a6f4f;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background-color: #333;
+      border-radius: 3px;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 18px 22px;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background-color: #ffffff;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 20px 0;
+        border-bottom: 2px solid #e0e0d6;
+        display: none;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hero {
+        flex-direction: column;
+        min-height: auto;
+        padding: 42px 22px;
+        gap: 28px;
+        text-align: center;
+      }
+
+      .hero-img {
+        width: min(100%, 420px);
+      }
+
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+
+      .hero-text p {
+        font-size: 1.12rem;
+      }
+
+      .section {
+        padding: 56px 22px;
+      }
+
+      .about-grid,
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .button-link {
+        width: 100%;
+      }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-logo">LoganPinkham.com</div>
+
+    <div class="hamburger" id="hamburger" aria-label="Open navigation" aria-controls="nav-links" role="button" tabindex="0">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main id="home">
+    <section class="hero">
+      <img src="images/adams_sitting_view.jpg" alt="Logan sitting on a mountain with a wide valley view" class="hero-img">
+
+      <div class="hero-text">
+        <h1>Hey, I'm Logan Pinkham</h1>
+        <p>I like building useful things with technology, spending time outside, and making music.</p>
+        <a class="button-link" href="#projects">See my work</a>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-inner about-grid">
+        <div class="about-copy">
+          <h2 class="section-heading">About</h2>
+          <p>
+            I’m Logan Pinkham — a computer science student, musician, and outdoors person who likes
+            understanding how things work and building tools that make life easier. Most of my time
+            is split between learning new technologies, practicing cello, optimizing workflows, and
+            getting outside to hike, ski, or explore New England.
+          </p>
+          <p>
+            I enjoy projects that blend creativity with problem‑solving, whether that’s writing clean code,
+            designing simple interfaces, or figuring out how to make a process faster and more reliable.
+            This site is where I collect the things I’m working on, share projects as they grow, and keep
+            track of the ideas I want to build next.
+          </p>
+        </div>
+
+        <ul class="quick-list" aria-label="Interests">
+          <li>
+            <strong>Technology</strong>
+            I like using technology to optimize my life and solve real problems. Whether it’s overclocking my PC or
+            understanding how every component fits together, I enjoy pushing my setup to run at its best.
+          </li>
+          <li>
+            <strong>Music</strong>
+            I play the cello and enjoy learning new pieces, practicing technique, and performing for people.
+            Music is one of the ways I reset and stay grounded, and I love listening to new music and finding new stuff.
+          </li>
+          <li>
+            <strong>Nature</strong>
+            I spend a lot of time outdoors — hiking, skiing, fishing, and exploring places around Maine
+            and New England. I like photographing the places I visit and keeping track of memorable days outside.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-inner">
+        <h2 class="section-heading">Projects</h2>
+        <p class="section-intro">
+          Here are a few of the projects that I am currently working on.
+        </p>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <img src="images/mount_blue_tower.jpg" alt="Fire tower at Mount Blue">
+            <div class="project-content">
+              <h3>Personal Website</h3>
+              <p>
+                A clean home base for writing about projects, interests, and the things I am learning.
+              </p>
+              <ul class="tag-list" aria-label="Project tags">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>Design</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <img src="images/loon_sign_ski.jpg" alt="Skis beside a trail sign at Loon Mountain">
+            <div class="project-content">
+              <h3>Outdoor Log</h3>
+              <p>
+                A future place to track hikes, ski days, photos, notes, and favorite routes from time outside.
+              </p>
+              <ul class="tag-list" aria-label="Project tags">
+                <li>Maps</li>
+                <li>Photos</li>
+                <li>Planning</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <img src="images/UML_Cello_2024.jpg" alt="Calm water and trees at Johnson Pond">
+            <div class="project-content">
+              <h3>New Music</h3>
+              <p>
+                Playing the cello and learning new pieces.
+              </p>
+              <ul class="tag-list" aria-label="Project tags">
+                <li>Fun</li>
+                <li>Practice</li>
+                <li>Creative</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-inner contact-layout">
+        <div>
+          <h2 class="section-heading">Contact</h2>
+          <p class="section-intro">
+            Want to talk about a project, share an idea, or just say hello? Send me a note and I will get back to you
+            when I can.
+          </p>
+          <a class="button-link" href="mailto:logan@loganpinkham.com">Email Logan</a>
+        </div>
+
+        <aside class="contact-card" aria-label="Contact links">
+          <h3>Find me online</h3>
+          <p>These links are ready to connect to your preferred profiles.</p>
+          <ul class="contact-links">
+            <li><a href="mailto:logan@loganpinkham.com">logan@loganpinkham.com</a></li>
+            <li><a href="https://github.com/LPinkham123">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/loganpinkham">LinkedIn</a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>&copy; 2026 Logan Pinkham</div>
+  </footer>
+
+  <script src="nav.js"></script>
+</body>
+</html>
