@@ -183,6 +183,12 @@
       font-size: 0.84rem;
     }
 
+    .button-link {
+      cursor: pointer;
+      border: 0;
+      font: inherit;
+    }
+
     .contact-layout {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
@@ -370,6 +376,7 @@
       .button-link {
         width: 100%;
       }
+
     }
 
     @media (min-width: 769px) and (max-width: 1024px) {
@@ -393,6 +400,7 @@
       <li><a href="#home">Home</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="/log/">Outdoor Log</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -461,11 +469,7 @@
               <p>
                 A clean home base for writing about projects, interests, and the things I am learning.
               </p>
-              <ul class="tag-list" aria-label="Project tags">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>Design</li>
-              </ul>
+
             </div>
           </article>
 
@@ -474,13 +478,9 @@
             <div class="project-content">
               <h3>Outdoor Log</h3>
               <p>
-                A future place to track hikes, ski days, photos, notes, and favorite routes from time outside.
+                A place to track hikes, ski days, photos, and favorite routes from time outside.
               </p>
-              <ul class="tag-list" aria-label="Project tags">
-                <li>Maps</li>
-                <li>Photos</li>
-                <li>Planning</li>
-              </ul>
+              <a class="button-link" href="/log/">Open the log</a>
             </div>
           </article>
 
@@ -491,11 +491,7 @@
               <p>
                 Playing the cello and learning new pieces.
               </p>
-              <ul class="tag-list" aria-label="Project tags">
-                <li>Fun</li>
-                <li>Practice</li>
-                <li>Creative</li>
-              </ul>
+
             </div>
           </article>
         </div>

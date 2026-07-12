@@ -1,0 +1,21 @@
+[
+  {
+    "date": "2026-07-12",
+    "name": "Mount Blue",
+    "location": "Weld, Maine",
+    "timeSpent": "3 hours",
+    "photos": [
+      "/images/mount_blue_tower.jpg"
+    ]
+  },
+  {
+    "date": "2026-02-15",
+    "name": "Sugarloaf ski day",
+    "location": "Carrabassett Valley, Maine",
+    "timeSpent": "Full day",
+    "photos": [
+      "/images/sugarloaf_skis_view.jpg",
+      "/images/sugarloaf_peak.jpg"
+    ]
+  }
+]

@@ -9,9 +9,15 @@ module.exports = merge(common, {
     new HtmlWebpackPlugin({
       template: './index.html',
     }),
+    new HtmlWebpackPlugin({
+      filename: 'log/index.html',
+      template: './log/index.html',
+    }),
     new CopyPlugin({
       patterns: [
         { from: 'img', to: 'img' },
+        { from: 'images', to: 'images' },
+        { from: 'data', to: 'data' },
         { from: 'css', to: 'css' },
         { from: 'js/vendor', to: 'js/vendor' },
         { from: 'icon.svg', to: 'icon.svg' },
