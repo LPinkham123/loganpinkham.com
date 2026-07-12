@@ -20,7 +20,7 @@
       ]
   },
   {
-        "date": "2026-06-8",
+        "date": "2026-06-08",
         "name": "Mount Tripyramid",
         "location": "White Mountains",
         "timeSpent": "Full day",
@@ -30,12 +30,12 @@
         ]
   },
   {
-      "date": "2026-06-2",
+      "date": "2026-06-02",
       "name": "Mount Madison and Mount Adams",
       "location": "White Mountains",
       "timeSpent": "Full day",
       "photos": [
-        "/images/madison_view.jpg",
+        "/images/adams_view.jpg",
         "/images/adams_valley_view.jpg"
       ]
   },
@@ -45,7 +45,7 @@
       "location": "White Mountains",
       "timeSpent": "Full day",
       "photos": [
-        "/images/franoncia_view.jpg",
+        "/images/franoncia_fun.jpg",
         "/images/franconia_peak.jpg"
       ]
   },
