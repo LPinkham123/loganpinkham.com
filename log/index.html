@@ -123,6 +123,18 @@
       font-size: 2.1rem;
     }
 
+    .section-title-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .section-title-row .section-heading {
+      margin: 0;
+    }
+
     .section-intro {
       max-width: 760px;
       margin: 0 0 28px;
@@ -299,6 +311,51 @@
       align-items: center;
     }
 
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background-color: rgba(36, 48, 38, 0.42);
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .entry-modal {
+      width: min(980px, 100%);
+      max-height: min(760px, calc(100vh - 48px));
+      overflow: auto;
+      border: 1px solid #e0e0d6;
+      border-radius: 8px;
+      background-color: #f7f7f2;
+      box-shadow: 0 18px 48px rgba(29, 38, 31, 0.22);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      padding: 20px 24px;
+      border-bottom: 1px solid #e0e0d6;
+      background-color: #ffffff;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      color: #243026;
+      font-size: 1.35rem;
+    }
+
+    .modal-content {
+      padding: 24px;
+    }
+
     footer {
       padding: 28px 40px;
       border-top: 1px solid #e0e0d6;
@@ -354,11 +411,25 @@
         grid-template-columns: 1fr;
       }
 
+      .section-title-row {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
       .button-link,
       .button-action,
       .button-secondary,
       .builder-actions {
         width: 100%;
+      }
+
+      .modal-backdrop {
+        align-items: stretch;
+        padding: 12px;
+      }
+
+      .entry-modal {
+        max-height: calc(100vh - 24px);
       }
     }
   </style>
@@ -387,7 +458,7 @@
       <div>
         <h1>Outdoor Log</h1>
         <p>
-          A running record of hikes, ski days, fishing trips, and other time outside. Public entries are loaded from the site's committed log file.
+          A running record of hikes, ski days, fishing trips, and other time outside.
         </p>
       </div>
       <img src="/images/adams_valley_view.jpg" alt="Wide mountain valley view from a hike">
@@ -395,24 +466,27 @@
 
     <section class="section">
       <div class="section-inner">
-        <h2 class="section-heading">Entries</h2>
-        <p class="section-intro">
-          These entries come from <code>data/outdoor-log.txt</code> in the website repo, so everyone sees the same log after the file is committed and published.
-        </p>
+        <div class="section-title-row">
+          <h2 class="section-heading">Adventures</h2>
+          <button class="button-action" type="button" id="open-entry-modal">Add an entry</button>
+        </div>
         <div class="log-entries" id="log-entries" aria-live="polite">
           <p class="empty-log">Loading outdoor log...</p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="add-entry">
-      <div class="section-inner">
-        <h2 class="section-heading">Add An Entry</h2>
-        <p class="section-intro">
-          Use this form to generate an updated <code>data/outdoor-log.txt</code> file. Commit that file to GitHub, and put photos in the repo with matching paths.
-        </p>
-
-        <div class="builder-layout">
+    <div class="modal-backdrop" id="entry-modal" aria-hidden="true">
+      <div class="entry-modal" role="dialog" aria-modal="true" aria-labelledby="entry-modal-title">
+        <div class="modal-header">
+          <h2 id="entry-modal-title">Add an Entry</h2>
+          <button class="button-secondary" type="button" id="close-entry-modal">Close</button>
+        </div>
+        <div class="modal-content">
+          <p class="section-intro">
+            Generate an updated <code>data/outdoor-log.txt</code> file. Commit that file to GitHub, and put photos in the repo with matching paths.
+          </p>
+          <div class="builder-layout">
           <form class="entry-builder" id="entry-builder">
             <div class="form-field">
               <label for="trip-date">Trip date</label>
@@ -453,9 +527,10 @@
           </form>
 
           <textarea class="entry-output" id="entry-output" aria-label="Generated outdoor log file text" readonly></textarea>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer>
@@ -469,6 +544,9 @@
     const entryOutput = document.getElementById('entry-output');
     const copyEntryButton = document.getElementById('copy-entry');
     const downloadLogButton = document.getElementById('download-log');
+    const entryModal = document.getElementById('entry-modal');
+    const openEntryModalButton = document.getElementById('open-entry-modal');
+    const closeEntryModalButton = document.getElementById('close-entry-modal');
     let publicEntries = [];
 
     function escapeHtml(value) {
@@ -504,7 +582,7 @@
       });
 
       if (!sortedEntries.length) {
-        entriesContainer.innerHTML = '<p class="empty-log">No public entries are in the log file yet.</p>';
+        entriesContainer.innerHTML = '<p class="empty-log">No adventures have been logged yet.</p>';
         return;
       }
 
@@ -594,6 +672,35 @@
         }, 1600);
       } catch (error) {
         entryOutput.select();
+      }
+    });
+
+    function openEntryModal() {
+      entryModal.classList.add('show');
+      entryModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('trip-date').focus();
+    }
+
+    function closeEntryModal() {
+      entryModal.classList.remove('show');
+      entryModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      openEntryModalButton.focus();
+    }
+
+    openEntryModalButton.addEventListener('click', openEntryModal);
+    closeEntryModalButton.addEventListener('click', closeEntryModal);
+
+    entryModal.addEventListener('click', (event) => {
+      if (event.target === entryModal) {
+        closeEntryModal();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && entryModal.classList.contains('show')) {
+        closeEntryModal();
       }
     });
 
