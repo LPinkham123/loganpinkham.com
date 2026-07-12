@@ -45,7 +45,7 @@
       "location": "White Mountains",
       "timeSpent": "Full day",
       "photos": [
-        "/images/franoncia_fun.jpg",
+        "/images/franconia_fun.jpg",
         "/images/franconia_peak.jpg"
       ]
   },
