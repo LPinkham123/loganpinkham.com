@@ -484,7 +484,7 @@
         </div>
         <div class="modal-content">
           <p class="section-intro">
-            Generate an updated <code>data/outdoor-log.txt</code> file. Commit that file to GitHub, and put photos in the repo with matching paths.
+            Generate one entry object, then paste it above the other entries in <code>data/outdoor-log.txt</code>. Put photos in the repo with matching paths.
           </p>
           <div class="builder-layout">
           <form class="entry-builder" id="entry-builder">
@@ -520,13 +520,12 @@
             </div>
 
             <div class="builder-actions">
-              <button class="button-action" type="submit">Create updated file text</button>
-              <button class="button-secondary" type="button" id="download-log">Download log file</button>
+              <button class="button-action" type="submit">Create entry text</button>
               <button class="button-secondary" type="button" id="copy-entry">Copy text</button>
             </div>
           </form>
 
-          <textarea class="entry-output" id="entry-output" aria-label="Generated outdoor log file text" readonly></textarea>
+          <textarea class="entry-output" id="entry-output" aria-label="Generated outdoor log entry text" readonly></textarea>
           </div>
         </div>
       </div>
@@ -543,11 +542,9 @@
     const entryBuilder = document.getElementById('entry-builder');
     const entryOutput = document.getElementById('entry-output');
     const copyEntryButton = document.getElementById('copy-entry');
-    const downloadLogButton = document.getElementById('download-log');
     const entryModal = document.getElementById('entry-modal');
     const openEntryModalButton = document.getElementById('open-entry-modal');
     const closeEntryModalButton = document.getElementById('close-entry-modal');
-    let publicEntries = [];
 
     function escapeHtml(value) {
       return String(value).replace(/[&<>"']/g, (character) => {
@@ -617,7 +614,6 @@
         }
 
         const entries = await response.json();
-        publicEntries = entries;
         renderEntries(entries);
       } catch (error) {
         entriesContainer.innerHTML = '<p class="empty-log">The public log file could not be loaded. Check that data/outdoor-log.txt is published with valid JSON.</p>';
@@ -641,22 +637,7 @@
         photos
       };
 
-      const updatedEntries = [entry, ...publicEntries];
-      entryOutput.value = JSON.stringify(updatedEntries, null, 2);
-    });
-
-    downloadLogButton.addEventListener('click', () => {
-      if (!entryOutput.value) {
-        return;
-      }
-
-      const blob = new Blob([entryOutput.value], { type: 'text/plain' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'outdoor-log.txt';
-      link.click();
-      URL.revokeObjectURL(url);
+      entryOutput.value = `${JSON.stringify(entry, null, 2)},`;
     });
 
     copyEntryButton.addEventListener('click', async () => {

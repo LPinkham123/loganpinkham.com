@@ -1,7 +1,7 @@
 [
   {
     "date": "2026-06-29",
-    "name": "North and South Kinsman",
+    "name": "North and South Mount Kinsman",
     "location": "White Mountains",
     "timeSpent": "12 hours",
     "photos": [
