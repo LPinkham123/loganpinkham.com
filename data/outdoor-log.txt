@@ -1,6 +1,66 @@
 [
   {
-    "date": "2026-07-12",
+    "date": "2026-06-29",
+    "name": "North and South Kinsman",
+    "location": "White Mountains",
+    "timeSpent": "12 hours",
+    "photos": [
+      "/images/kinsman_view.jpg",
+      "/images/kinsman_fishing.jpg"
+    ]
+  }
+  {
+      "date": "2026-06-17",
+      "name": "Mount Hancock",
+      "location": "White Mountains",
+      "timeSpent": "10 Hours",
+      "photos": [
+        "/images/hancock_view.jpg",
+        "/images/hancock_monocular.jpg"
+      ]
+    }
+  {
+        "date": "2026-06-8",
+        "name": "Mount Tripyramid",
+        "location": "White Mountains",
+        "timeSpent": "Full day",
+        "photos": [
+          "/images/tripyramid_view.jpg",
+          "/images/tripyramid_camp.jpg"
+        ]
+  }
+  {
+      "date": "2026-06-2",
+      "name": "Mount Madison and Mount Adams",
+      "location": "White Mountains",
+      "timeSpent": "Full day",
+      "photos": [
+        "/images/madison_view.jpg",
+        "/images/adams_valley_view.jpg"
+      ]
+  }
+  {
+      "date": "2026-05-26",
+      "name": "Franconia Ridge",
+      "location": "White Mountains",
+      "timeSpent": "Full day",
+      "photos": [
+        "/images/franoncia_view.jpg",
+        "/images/franconia_peak.jpg"
+      ]
+  }
+  {
+      "date": "2026-05-23",
+      "name": "Piazza Rock",
+      "location": "Sandy River Plantation, Maine",
+      "timeSpent": "Full day",
+      "photos": [
+        "/images/piazza_rock.jpg",
+        "/images/piazza_cave.jpg"
+      ]
+  }
+  {
+    "date": "2026-03-29",
     "name": "Mount Blue",
     "location": "Weld, Maine",
     "timeSpent": "3 hours",
@@ -9,7 +69,7 @@
     ]
   },
   {
-    "date": "2026-02-15",
+    "date": "2026-03-10",
     "name": "Sugarloaf ski day",
     "location": "Carrabassett Valley, Maine",
     "timeSpent": "Full day",
