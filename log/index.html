@@ -148,6 +148,11 @@
       gap: 18px;
     }
 
+    .add-entry-action {
+      display: block;
+      margin: 28px 0 0 auto;
+    }
+
     .log-entry,
     .entry-builder {
       border: 1px solid #e0e0d6;
@@ -468,11 +473,11 @@
       <div class="section-inner">
         <div class="section-title-row">
           <h2 class="section-heading">Adventures</h2>
-          <button class="button-action" type="button" id="open-entry-modal">Add an entry</button>
         </div>
         <div class="log-entries" id="log-entries" aria-live="polite">
           <p class="empty-log">Loading outdoor log...</p>
         </div>
+        <button class="button-action add-entry-action" type="button" id="open-entry-modal">Add an entry</button>
       </div>
     </section>
 

@@ -66,11 +66,12 @@
     "timeSpent": "3 hours",
     "photos": [
       "/images/mount_blue_tower.jpg"
+      "/images/mount_blue_sign.jpg"
     ]
   },
   {
     "date": "2026-03-10",
-    "name": "Sugarloaf ski day",
+    "name": "Sugarloaf Mountain",
     "location": "Carrabassett Valley, Maine",
     "timeSpent": "Full day",
     "photos": [
@@ -78,4 +79,14 @@
       "/images/sugarloaf_peak.jpg"
     ]
   }
+  {
+      "date": "2025-10-05",
+      "name": "Saddleback Mountain and The Horn",
+      "location": "Carrabassett Valley, Maine",
+      "timeSpent": "Full day",
+      "photos": [
+        "/images/saddleback_peak.jpg",
+        "/images/horn_sign.jpg"
+      ]
+    }
 ]
