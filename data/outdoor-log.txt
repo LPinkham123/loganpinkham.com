@@ -78,7 +78,7 @@
       "/images/sugarloaf_skis_view.jpg",
       "/images/sugarloaf_peak.jpg"
     ]
-  }
+  },
   {
       "date": "2025-10-05",
       "name": "Saddleback Mountain and The Horn",
