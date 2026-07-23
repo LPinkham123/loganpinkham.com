@@ -65,7 +65,7 @@
     "location": "Weld, Maine",
     "timeSpent": "3 hours",
     "photos": [
-      "/images/mount_blue_tower.jpg"
+      "/images/mount_blue_tower.jpg",
       "/images/mount_blue_sign.jpg"
     ]
   },
